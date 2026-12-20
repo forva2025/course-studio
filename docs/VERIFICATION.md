@@ -1,57 +1,52 @@
 # Local verification · Course studio
 
-Windows, Node.js 26.15.1, npm 11.21.3, React 19.3.1, PGlite 0.6.3 and installed Google Chrome. Commands ran from this repository with synthetic local data. No managed or standalone PostgreSQL server was used. These are captured summaries of successful runs, with trace IDs and incidental output omitted.
-
-A duplicate binding in the initial protected test fixture was fixed before the successful rerun.
+Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
 
-Exit 0 · 2026-12-20T08:41:34.947Z
+Exit 0 · 2026-12-20T09:10:50.524Z
 
-    Done in 191ms
+    Done in 345ms
 
 ## npm.cmd test
 
-Exit 0 · 2026-12-20T08:46:11.862Z
+Exit 0 · 2026-12-20T09:12:03.544Z
 
-    ✔ pinned quiz across revisions (7.9889ms)
-    ✔ one certificate and locked submission (3.3924ms)
-    ✔ multi-question pass threshold and revision opt-in (2.9873ms)
-    ✔ workers require IPC and relay routes are private (308.4876ms)
-    ✔ external database settings cannot start a demo (1.3554ms)
-    ✔ service connection scopes reject shared databases (8.1135ms)
-    ✔ command limits reset and isolate principals (0.6551ms)
-    ✔ course-studio contract maps public commands to actual handlers (26.5673ms)
-    ✔ migrate legacy rows once, preserve history and enforce balance constraints (7642.6898ms)
-    ✔ malformed event and changed rows roll back together (6700.3309ms)
-    ✔ token expiry, audience, revocation and private child environment (12.476ms)
-    ✔ runtime runs no DDL and refuses a different workspace binding (7032.4068ms)
-    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (6514.4011ms)
-    ✔ React dashboard course-studio (410.3183ms)
-    ℹ tests 14
+    ✔ pinned quiz across revisions (5.9501ms)
+    ✔ one certificate and locked submission (3.0512ms)
+    ✔ multi-question pass threshold and revision opt-in (2.2474ms)
+    ✔ workers require IPC and relay routes are private (234.3572ms)
+    ✔ external database settings cannot start a demo (1.7387ms)
+    ✔ service connection scopes reject shared databases (5.6565ms)
+    ✔ command limits reset and isolate principals (0.4865ms)
+    ✔ course-studio contract maps public commands to actual handlers (11.0045ms)
+    ✔ migrate legacy rows once, preserve history and enforce balance constraints (13702.5802ms)
+    ✔ malformed event and changed rows roll back together (11958.1345ms)
+    ✔ stable key survives changed business state but not a different payload or caller (13561.0128ms)
+    ✔ each protected retry authenticates again including revocation (8.4608ms)
+    ✔ absent users, unknown routes, mismatched workspaces and fake relay sources fail closed (0.8089ms)
+    ✔ token expiry, audience, revocation and private child environment (61.1048ms)
+    ✔ runtime runs no DDL and refuses a different workspace binding (9180.2895ms)
+    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (12867.4074ms)
+    ✔ React dashboard course-studio (2439.0686ms)
+    ℹ tests 17
     ℹ suites 0
-    ℹ pass 14
+    ℹ pass 17
     ℹ fail 0
     ℹ cancelled 0
     ℹ skipped 0
     ℹ todo 0
-    ℹ duration_ms 34899.9097
-
-## npm.cmd run test:protected
-
-Exit 0 · 2026-12-20T08:46:26.029Z
-
-    PASS course_studio 8 concurrent requests, scope, role, conflict, ownership and private operation
+    ℹ duration_ms 70313.3484
 
 ## npm.cmd run smoke
 
-Exit 0 · 2026-12-20T08:50:39.911Z
+Exit 0 · 2026-12-20T09:12:30.554Z
 
     PASS Course studio verify
 
 ## npm.cmd run test:browser
 
-Exit 0 · 2026-12-20T08:42:01.710Z
+Exit 0 · 2026-12-20T09:13:02.711Z
 
     UI publish Saved
     UI enroll Saved
@@ -65,4 +60,4 @@ Exit 0 · 2026-12-20T08:42:01.710Z
 - dashboard.png · 61650 bytes · SHA-256 bc07c1f58aa0ca600834ce73da4eca7112905b6595d9483507c3ff14d130fa59
 - mobile.png · 47457 bytes · SHA-256 c69e3dc3f0c578fe6b5c09c3d64b379adac58a0561bdafe52e2da57634861bd2
 
-The browser test used a fresh profile at two viewport sizes, submitted sample commands, checked API state and reloaded the page before capture. It does not cover all paths, assistive devices or physical mobile browsers. External database permissions, backups, TLS, crash recovery and public hosting remain unverified.
+The browser workflow checked saved state after reloading and horizontal overflow at 1440 × 1120 and 412 × 915. It covers selected actions in desktop Chrome with two viewport sizes.
