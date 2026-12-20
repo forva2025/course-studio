@@ -1,5 +1,19 @@
 # Local verification · Course studio
 
+## Latest local verification
+
+The application code at `c722b5822bbe` passed 17 tests with synthetic data and PGlite. The following commands ran from this checkout using installed dependencies. No remote CI or staging system was used.
+
+| Command | Exit | Finished UTC |
+|---|---:|---|
+| `npm.cmd run build` | 0 | 2026-12-20T09:20:53.873Z |
+| `npm.cmd test` | 0 | 2026-12-20T09:21:18.264Z |
+| `npm.cmd run smoke` | 0 | 2026-12-20T09:21:52.822Z |
+
+## Earlier run and screenshot provenance
+
+The following results are retained from the previous local run. The browser workflow was not repeated for this documentation update.
+
 Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
