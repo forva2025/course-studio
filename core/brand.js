@@ -1,0 +1,1 @@
+export const accent="#6043a3",description="Publish lessons, grade attempts and track progress toward a certificate.",metrics=[{"name":"Courses","path":"publishing.courses"},{"name":"Enrollments","path":"progress.enrollments"},{"name":"Certificates","path":"progress.certificates"}]
